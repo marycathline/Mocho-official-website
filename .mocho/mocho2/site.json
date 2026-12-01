@@ -1,0 +1,11 @@
+
+{
+  "description": "MotherChild Health Organization (MOCHO) is a Kenyan community-based organization advocating for zero maternal mortality through maternal health, reproductive health, adolescent girls' empowerment and economic inclusion.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

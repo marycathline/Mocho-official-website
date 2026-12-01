@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MOCHO Forms</title>
+</head>
+<body>
+
+  <!-- MOCHO CONTACT FORM -->
+  <form name="mocho-contact" method="POST" data-netlify="true" hidden>
+    <input type="hidden" name="form-name" value="mocho-contact" />
+
+    <input type="text" name="name" />
+    <input type="email" name="email" />
+    <input type="tel" name="phone" />
+    <input type="text" name="organization" />
+
+    <select name="reason">
+      <option value="General Inquiry">General Inquiry</option>
+      <option value="Partnership">Partnership</option>
+      <option value="Volunteering">Volunteering</option>
+      <option value="Donation">Donation</option>
+      <option value="Program Support">Program Support</option>
+      <option value="Media">Media</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <textarea name="message"></textarea>
+  </form>
+
+
+  <!-- MOCHO DONATION INTEREST FORM -->
+  <form name="mocho-donation-interest" method="POST" data-netlify="true" hidden>
+    <input type="hidden" name="form-name" value="mocho-donation-interest" />
+
+    <input type="text" name="fullName" />
+    <input type="email" name="email" />
+    <input type="tel" name="phone" />
+
+    <textarea name="message"></textarea>
+  </form>
+
+</body>
+</html>
