@@ -1,16 +1,115 @@
+
 <!doctype html>
-<html lang="<!-- figma:lang -->">
+<html lang="en">
   <head>
+    <!-- ==========================================
+         MOCHO WEBSITE: BASIC DOCUMENT SETTINGS
+         ========================================== -->
+
     <!-- mocho:head-start -->
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mocho Org Kenya</title>
+
+    <!-- Website title: Edit this to change the browser tab title -->
+    <title>MotherChild Health Organization (MOCHO) | Kenya</title>
+
+    <!-- ==========================================
+         1. PRIMARY SEO SETTINGS
+         These help search engines understand MOCHO.
+         ========================================== -->
+
+    <!-- Main description displayed in search results -->
+    <meta
+      name="description"
+      content="MotherChild Health Organization (MOCHO) is a Kenyan community-based organization advocating for zero maternal mortality through maternal health, reproductive health, adolescent girls' empowerment and economic inclusion."
+    />
+
+    <!-- Tell search engines they may index and follow this website -->
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow" />
+
+    <!-- Preferred website address (canonical URL) -->
+    <link rel="canonical" href="https://mocho-kenya.org/" />
+
+    <!-- Website language and geographical relevance -->
+    <meta name="language" content="English" />
+    <meta name="geo.region" content="KE" />
+
+    <!-- ==========================================
+         2. SOCIAL MEDIA SHARING (OPEN GRAPH)
+         Controls how website links appear on Facebook,
+         LinkedIn, WhatsApp and other platforms.
+         ========================================== -->
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MotherChild Health Organization (MOCHO)" />
+    <meta
+      property="og:title"
+      content="MotherChild Health Organization (MOCHO) | Kenya"
+    />
+    <meta
+      property="og:description"
+      content="Advocating for zero maternal mortality through maternal health, reproductive health, girls' empowerment and economic inclusion."
+    />
+    <meta property="og:url" content="https://mocho-kenya.org/" />
+    <meta property="og:locale" content="en_KE" />
+
+    <!-- Add your public social sharing image here once prepared.
+         Recommended size: 1200 x 630 pixels.
+         Example:
+         <meta property="og:image" content="https://mocho-kenya.org/images/mocho-social-preview.jpg" />
+         <meta property="og:image:alt" content="MotherChild Health Organization (MOCHO)" />
+    -->
+
+    <!-- ==========================================
+         3. TWITTER / X SOCIAL SHARING
+         Controls how links appear when shared on X.
+         ========================================== -->
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="MotherChild Health Organization (MOCHO) | Kenya"
+    />
+    <meta
+      name="twitter:description"
+      content="Advocating for zero maternal mortality through maternal health, reproductive health and girls' empowerment."
+    />
+
+    <!-- Add the same social sharing image here when available.
+         Example:
+         <meta name="twitter:image" content="https://mocho-kenya.org/images/mocho-social-preview.jpg" />
+    -->
+
+    <!-- ==========================================
+         4. BROWSER APPEARANCE
+         Controls the browser's theme colour.
+         ========================================== -->
+
+    <meta name="theme-color" content="#0F2854" />
+
+    <!-- ==========================================
+         5. FUTURE VERIFICATION CODES
+         Add verification codes here when connecting
+         Google Search Console or other webmaster tools.
+         Do not invent or copy random verification codes.
+         ========================================== -->
+
+    <!-- Google Search Console verification goes here -->
+
     <!-- mocho:head-end -->
   </head>
+
   <body>
     <!-- mocho:body-start -->
+
+    <!-- React application mounts inside this element -->
     <div id="root"></div>
+
+    <!-- Main React application entry point -->
     <script type="module" src="/src/main.tsx"></script>
+
     <!-- mocho:body-end -->
   </body>
 </html>

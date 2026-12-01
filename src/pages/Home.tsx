@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { stats, programs, stories, news, IMAGES, galleryItems } from "@/data/content";
 import StatCounter from "@/components/StatCounter";
+import SEO from "@/components/SEO";
 
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -87,6 +88,13 @@ export default function Home() {
     : galleryItems.filter((item) => item.category === activeTab);
 
   return (
+     <>
+      {/* HOMEPAGE SEO SETTINGS */}
+      <SEO
+        title="MotherChild Health Organization | Maternal Health & Young Mothers in Kenya"
+        description="MotherChild Health Organization (MOCHO) advocates for zero maternal mortality in Kenya. We support adolescent and young mothers through maternal health, reproductive health, digital skills, vocational training and economic empowerment."
+        path="/"
+      />
     <main>
       {/* ── HERO ─────────────────────────────────────────────────────── */}
       <section className="relative min-h-[95vh] flex items-end overflow-hidden bg-charcoal">
@@ -344,13 +352,6 @@ export default function Home() {
             {stories.map((story) => (
               <Section key={story.id}>
                 <div className="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-all duration-300">
-                  <div className="aspect-4/3 overflow-hidden bg-gray-100">
-                    <img
-                      src={story.image}
-                      alt={`${story.name} — story`}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
                   <div className="p-6">
                     <span
                       className="inline-block px-3 py-0.5 rounded-full text-xs font-semibold mb-3"
@@ -379,17 +380,7 @@ export default function Home() {
               </Section>
             ))}
           </div>
-
-          <div
-            className="mt-8 flex items-start gap-3 p-4 rounded-xl border text-sm text-mid"
-            style={{ borderColor: "#FFD6E2", background: "#FFF7F9" }}
-          >
-            <span className="text-lg mt-0.5">🔒</span>
-            <p>
-              <strong className="text-charcoal">Safeguarding commitment:</strong> All stories and photographs are published only with the full informed consent of participants. MOCHO protects the dignity and privacy of every person we serve.
-            </p>
           </div>
-        </div>
       </section>
 
       {/* ── LATEST NEWS ──────────────────────────────────────────────── */}
@@ -617,6 +608,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </main>
+          </main>
+    </>
   );
 }
