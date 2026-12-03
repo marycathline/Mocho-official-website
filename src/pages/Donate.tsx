@@ -115,6 +115,9 @@ export default function Donate() {
           src={IMAGES.motherChild}
           alt="Mother and child"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
 
         <div className="relative mx-auto max-w-4xl text-center">

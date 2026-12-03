@@ -83,38 +83,60 @@ export default function Impact() {
         </div>
       </section>
 
-      {/* Stories of Change */}
-      <section className="py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#E8194A" }}>
-                Stories of Change
-              </p>
-              <h2 className="text-3xl font-semibold text-charcoal" style={{ fontFamily: "var(--font-display)" }}>
-                Voices from the Field
-              </h2>
-            </div>
-            <Link to="/stories" className="text-sm font-semibold flex items-center gap-2 group" style={{ color: "#E8194A" }}>
-              Read All Stories
-              <span className="transition-transform group-hover:translate-x-1">→</span>
-            </Link>
-          </div>
+      
+{/* Stories of Change */}
+<section className="py-20 px-4">
+  <div className="max-w-7xl mx-auto">
+    <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
+      <div>
+        <p
+          className="text-xs font-semibold uppercase tracking-widest mb-3"
+          style={{ color: "#E8194A" }}
+        >
+          Stories of Change
+        </p>
+        <h2
+          className="text-3xl font-semibold text-charcoal"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          Voices from the Field
+        </h2>
+      </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {stories.map((story) => (
-              <div key={story.id} className="bg-white rounded-2xl border border-gray-100 p-7">
-                <div className="w-16 h-16 rounded-full overflow-hidden bg-gray-100 mb-4">
-                  <img src={story.image} alt={story.name} className="w-full h-full object-cover" />
-                </div>
-                <p className="text-mid text-sm italic leading-relaxed mb-4">"{story.excerpt}"</p>
-                <p className="font-semibold text-charcoal text-sm">{story.name}</p>
-                <p className="text-xs text-mid">{story.location} · {story.program}</p>
-              </div>
-            ))}
-          </div>
+      <Link
+        to="/stories"
+        className="text-sm font-semibold flex items-center gap-2 group"
+        style={{ color: "#E8194A" }}
+      >
+        Read All Stories
+        <span className="transition-transform group-hover:translate-x-1">
+          →
+        </span>
+      </Link>
+    </div>
+
+    <div className="grid md:grid-cols-3 gap-6">
+      {stories.map((story) => (
+        <div
+          key={story.id}
+          className="bg-white rounded-2xl border border-gray-100 p-7"
+        >
+          <p className="text-mid text-sm italic leading-relaxed mb-5">
+            "{story.excerpt}"
+          </p>
+
+          <p className="font-semibold text-charcoal text-sm">
+            {story.name}
+          </p>
+
+          <p className="text-xs text-mid mt-1">
+            {story.location} · {story.program}
+          </p>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* Reports */}
       <section className="py-20 px-4 bg-charcoal">

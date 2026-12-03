@@ -10,6 +10,9 @@ export default function About() {
           src={IMAGES.community}
           alt="MOCHO community work"
           className="absolute inset-0 w-full h-full object-cover opacity-25"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="relative max-w-4xl mx-auto text-center">
           <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "#E8194A" }}>
@@ -229,6 +232,8 @@ export default function About() {
                    src={member.image}
                     alt={member.name}
                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                     loading="lazy"
+                     decoding="async"
                       />
                       </div>
                 <h3 className="font-semibold text-charcoal" style={{ fontFamily: "var(--font-display)" }}>

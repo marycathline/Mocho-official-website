@@ -107,6 +107,8 @@ export default function Events() {
                       src={event.image}
                       alt={event.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <span
                       className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold"

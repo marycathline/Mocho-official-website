@@ -10,6 +10,9 @@ export default function Programs() {
           src={IMAGES.womenGroup}
           alt="Young mothers in a program"
           className="absolute inset-0 w-full h-full object-cover opacity-20"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="relative max-w-4xl mx-auto text-center">
           <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "#E8194A" }}>
@@ -41,6 +44,8 @@ export default function Programs() {
                   src={prog.image}
                   alt={prog.title}
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>
@@ -77,6 +82,8 @@ export default function Programs() {
               src={IMAGES.digitalTraining}
               alt="Digital Futures training program"
               className="w-full h-full object-cover opacity-80"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div>

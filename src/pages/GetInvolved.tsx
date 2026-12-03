@@ -10,6 +10,9 @@ export default function GetInvolved() {
           src={IMAGES.handshake}
           alt="Community support"
           className="absolute inset-0 w-full h-full object-cover opacity-20"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="relative max-w-4xl mx-auto text-center">
           <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "#E8194A" }}>

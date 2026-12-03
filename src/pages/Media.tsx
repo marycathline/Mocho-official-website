@@ -44,6 +44,7 @@ function Lightbox({
       aria-label="Media viewer"
     >
       <button
+        type="button"
         onClick={(e) => {
           e.stopPropagation();
           onPrev();
@@ -59,7 +60,9 @@ function Lightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          type="button"
           onClick={onClose}
+          aria-label="Close media viewer"
           className="absolute -top-12 right-0 text-white/70 hover:text-white text-sm flex items-center gap-2"
         >
           Close ✕
@@ -76,6 +79,7 @@ function Lightbox({
           <img
             src={item.src}
             alt={item.caption}
+            decoding="async"
             className="w-full rounded-xl object-contain max-h-[70vh]"
           />
         )}
@@ -92,6 +96,7 @@ function Lightbox({
       </div>
 
       <button
+        type="button"
         onClick={(e) => {
           e.stopPropagation();
           onNext();
@@ -113,9 +118,7 @@ export default function Media() {
 
   const allMedia: GalleryItem[] = galleryItems;
 
-  // "All" includes every gallery entry, including photos and videos.
-  // "Photos" excludes videos; "Videos" includes only video entries.
-  // Other tabs filter by their assigned gallery category.
+  // Filter gallery items based on the selected category.
   const filtered: GalleryItem[] = (() => {
     switch (activeTab) {
       case "All":
@@ -135,13 +138,13 @@ export default function Media() {
   // Only show the current page of filtered items.
   const visibleItems = filtered.slice(0, visibleCount);
 
-  // Reset pagination and lightbox when category changes.
+  // Reset pagination and close lightbox when category changes.
   useEffect(() => {
     setVisibleCount(ITEMS_PER_PAGE);
     setLightboxIndex(null);
   }, [activeTab]);
 
-  // Lightbox navigation uses the full filtered list.
+  // Lightbox controls.
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
   };
@@ -228,7 +231,9 @@ export default function Media() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex gap-2 flex-wrap">
                 <button
+                  type="button"
                   onClick={() => setViewMode("gallery")}
+                  aria-pressed={viewMode === "gallery"}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                     viewMode === "gallery"
                       ? "bg-charcoal text-white"
@@ -239,7 +244,9 @@ export default function Media() {
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => setViewMode("albums")}
+                  aria-pressed={viewMode === "albums"}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                     viewMode === "albums"
                       ? "bg-charcoal text-white"
@@ -260,6 +267,7 @@ export default function Media() {
                 {tabs.map((tab) => (
                   <button
                     key={tab}
+                    type="button"
                     onClick={() => setActiveTab(tab)}
                     aria-pressed={activeTab === tab}
                     className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
@@ -287,12 +295,14 @@ export default function Media() {
           {viewMode === "gallery" && (
             <>
               {visibleItems.length > 0 ? (
-                <div className="masonry-grid">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                   {visibleItems.map((item, index) => (
                     <button
                       key={item.id}
+                      type="button"
                       onClick={() => openLightbox(index)}
-                      className="block w-full rounded-xl overflow-hidden bg-gray-100 group cursor-pointer relative text-left"
+                      aria-label={`View media: ${item.caption}`}
+                      className="group relative aspect-4/3 w-full overflow-hidden rounded-xl bg-gray-100 text-left cursor-pointer"
                     >
                       {item.mediaType === "video" ? (
                         <video
@@ -300,20 +310,22 @@ export default function Media() {
                           muted
                           playsInline
                           preload="metadata"
-                          className="w-full object-cover"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
                         <img
                           src={item.src}
                           alt={item.caption}
-                          className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       )}
 
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all flex items-end p-4 opacity-0 group-hover:opacity-100">
+                      {/* HOVER CAPTION */}
+                      <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 sm:p-4">
                         <div>
-                          <p className="text-white text-sm font-medium leading-tight">
+                          <p className="text-white text-xs sm:text-sm font-medium leading-tight">
                             {item.caption}
                           </p>
 
@@ -325,6 +337,7 @@ export default function Media() {
                         </div>
                       </div>
 
+                      {/* VIDEO LABEL */}
                       {item.mediaType === "video" && (
                         <span className="absolute top-3 right-3 bg-black/60 text-white rounded-full px-3 py-1 text-xs">
                           ▶ Video
@@ -353,6 +366,7 @@ export default function Media() {
               {visibleCount < filtered.length && (
                 <div className="text-center mt-12">
                   <button
+                    type="button"
                     onClick={() =>
                       setVisibleCount((count) => count + ITEMS_PER_PAGE)
                     }
@@ -375,7 +389,7 @@ export default function Media() {
 
           {/* ALBUMS VIEW */}
           {viewMode === "albums" && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {albums.map((album) => {
                 const category =
                   albumCategories[album.title] ?? "All";
@@ -385,6 +399,7 @@ export default function Media() {
                 return (
                   <button
                     key={album.id}
+                    type="button"
                     onClick={() => openAlbum(album)}
                     className="group text-left rounded-2xl overflow-hidden border border-gray-100 bg-white hover:shadow-md transition-all"
                   >
@@ -393,6 +408,7 @@ export default function Media() {
                         src={album.cover}
                         alt={album.title}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
 
