@@ -1,6 +1,6 @@
 export const IMAGES = {
   // Hero and baseline
-  hero: "/images/mother.JPG",
+  hero: "/images/mother.jpg",
   baseline: "/images/baseline.jpg",
   baseline1: "/images/baseline1.jpg",
   baseline2: "/images/baseline2.jpg",
@@ -10,13 +10,13 @@ export const IMAGES = {
   // Community and classroom
   community: "/images/outreach.jpg",
   community2: "/images/diapers2.jpg",
-  classroom: "/images/class.JPG",
+  classroom: "/images/class.jpg",
   classroom2: "/images/class1.jpg",
 
   // Digital skills and training
-  digitalSkills: "/images/digital.JPG",
-  digitalTraining: "/images/training.JPG",
-  digitalTraining3: "/images/training1.JPG",
+  digitalSkills: "/images/digital.jpg",
+  digitalTraining: "/images/training.jpg",
+  digitalTraining3: "/images/training1.jpg",
   digitalTraining4: "/images/training2.jpg",
   digitalTraining5: "/images/training3.jpg",
   digitalTraining6: "/images/training4.jpg",
@@ -27,10 +27,10 @@ export const IMAGES = {
   // Maternal and reproductive health
   maternalhealth: "/images/diapers1.jpg",
   reproductiveHealth: "/images/diapers3.jpg",
-  reproductiveHealth2: "/images/srhr.JPG",
+  reproductiveHealth2: "/images/srhr.jpg",
 
   // Support and partnerships
-  handshake: "/images/support.JPG",
+  handshake: "/images/support.jpg",
   handshake2: "/images/support1.jpg",
   partnership: "/images/partnership.jpg",
   partnership1: "/images/partnership1.jpg",
@@ -43,16 +43,16 @@ export const IMAGES = {
   hospital: "/images/hospital.jpg",
   hospital1: "/images/hospital1.jpg",
   hospital2: "/images/hospital2.jpg",
-  hospital4: "/images/hospital4.JPG",
-  hospital5: "/images/hospital5.JPG",
+  hospital4: "/images/hospital4.jpg",
+  hospital5: "/images/hospital5.jpg",
 
   // Mothers and children
-  smileWoman: "/images/mothers.JPG",
-  laptopChild: "/images/digital.JPG",
+  smileWoman: "/images/mothers.jpg",
+  laptopChild: "/images/digital.jpg",
   motherChild1: "/images/mother4.jpg",
   motherChild: "/images/about.jpg",
   mother5: "/images/mother5.jpg",
-  motherBack: "/images/mother6.JPG",
+  motherBack: "/images/mother6.jpg",
 
   // Other activities
   aidsday: "/images/aidsday.png",
@@ -62,15 +62,15 @@ export const IMAGES = {
   outreach1: "/images/outreach1.jpeg",
   outreach2: "/images/outreach2.jpg",
   tour: "/images/tour2.jpg",
-  mothers1: "/images/mother1.JPG",
-  mother2Single: "/images/mother2.JPG",
-  mothers2: "/images/mothers2.JPG",
+  mothers1: "/images/mother1.jpg",
+  mother2Single: "/images/mother2.jpg",
+  mothers2: "/images/mothers2.jpg",
   mothers3: "/images/mothers3.jpg",
   mothers4: "/images/mothers4.jpg",
-  mothers5: "/images/mothers5.JPG",
-  mothers6: "/images/mothers6.JPG",
-  mothers7: "/images/mothers7.JPG",
-  mothers8: "/images/mothers8.JPG",
+  mothers5: "/images/mothers5.jpg",
+  mothers6: "/images/mothers6.jpg",
+  mothers7: "/images/mothers7.jpg",
+  mothers8: "/images/mothers8.jpg",
 
   //team members
   Member: "/images/director.png",
