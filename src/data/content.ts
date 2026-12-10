@@ -76,6 +76,7 @@ export const IMAGES = {
   // Team members
   Member: "/images/director.png",
   Member1: "/images/programs.jpg",
+  Member3: "/images/rofella.png",
 
   // Location
   Kayole: "/images/kayole.jpeg",
@@ -86,7 +87,7 @@ export const stats = [
   { value: 150, suffix: "+", label: "Young people reached" },
   { value: 100, suffix: "+", label: "Youth & MSMEs trained in digital skills" },
   { value: 5, suffix: "+", label: "Core empowerment pathways" },
-  { value: 3, suffix: "+", label: "Years of community work" },
+  { value: 8, suffix: "+", label: "Years of community work" },
 ];
 
 export const programs = [
@@ -261,7 +262,7 @@ export const events = [
   {
     id: 3,
     title: "World Aids Day Community Forum",
-    date: "December 1, 2026",
+    date: "December 1, 2027",
     time: "10:00 AM – 4:00 PM",
     location: "Kayole 2, Nairobi County",
     description: "A full-day forum where young mothers will get senitization on HIV/AIDS, Causes and Stigma.",
@@ -414,10 +415,10 @@ export const team = [
   },
   {
     id: 3,
-    name: "Faith Adhiambo",
+    name: "Rofella Specioza",
     role: "Community Outreach Coordinator",
-    bio: "Faith builds and maintains relationships with communities, health facilities and schools across Homa Bay County and Nairobi.",
-    image: IMAGES.handshake,
+    bio: "Rofella builds and maintains relationships with communities, health facilities and schools across Homa Bay County and Nairobi.",
+    image: IMAGES.Member3,
   },
 ];
 
