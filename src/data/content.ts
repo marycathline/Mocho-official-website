@@ -1,3 +1,4 @@
+
 export const IMAGES = {
   // Hero and baseline
   hero: "/images/mother.jpg",
@@ -72,10 +73,13 @@ export const IMAGES = {
   mothers7: "/images/mothers7.jpg",
   mothers8: "/images/mothers8.jpg",
 
-  //team members
+  // Team members
   Member: "/images/director.png",
   Member1: "/images/programs.jpg",
 
+  // Location
+  Kayole: "/images/kayole.jpeg",
+  rusinga: "/images/rusinga.jpeg",
 } as const;
 
 export const stats = [
@@ -131,7 +135,7 @@ export const stories = [
     location: "Kayole, Nairobi",
     program: "Digital Skills",
     excerpt: "With MOCHO i learnt that sometimes, all we need is a little push and support to get back on our feet. I am now able to support my child and family through Saloon work all thanks to the digital skills I learnt from MOCHO and the effort they made for me to get trained on saloon and beauty skills.",
-    //image: IMAGES.smileWoman,
+    // image: IMAGES.smileWoman,
     date: "October 2026",
     consentNote: "Published with full informed consent.",
   },
@@ -141,7 +145,7 @@ export const stories = [
     location: "Rusinga Island, Homa Bay",
     program: "Reproductive Health",
     excerpt: "The health education sessions changed how I saw my own body and my rights. I now help other girls in my community understand what MOCHO taught me.",
-    //image: IMAGES.womenGroup,
+    // image: IMAGES.womenGroup,
     date: "January 2024",
     consentNote: "Published with full informed consent.",
   },
@@ -151,13 +155,25 @@ export const stories = [
     location: "Homa Bay County",
     program: "Vocational Skills",
     excerpt: "I learned tailoring and basic business skills. Now I have income for my child's needs. I feel like a provider, not just a survivor.",
-    //image: IMAGES.motherBack,
+    // image: IMAGES.motherBack,
     date: "February 2024",
     consentNote: "Published with full informed consent.",
   },
 ];
 
-export const news = [
+// News article type
+export type NewsArticle = {
+  id: number;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;
+  author: string;
+  image: string;
+  content?: string[];
+};
+
+export const news: NewsArticle[] = [
   {
     id: 1,
     title: "MOCHO Launches Digital Futures Training for Teen Mothers in Kayole",
@@ -184,6 +200,40 @@ export const news = [
     date: "June 2026",
     author: "MOCHO Communications",
     image: IMAGES.partnership,
+  },
+  {
+    id: 4,
+    title: "Why Maternal Healthcare Matters for Every Mother",
+    excerpt: "Maternal healthcare helps protect women's health during pregnancy, childbirth and after delivery. Learn why antenatal and postnatal care, timely medical attention and community support matter.",
+    category: "Maternal Health and Wellbeing",
+    date: "December 2026",
+    author: "MOCHO Communications",
+    image: IMAGES.maternalhealth,
+    content: [
+      "Maternal healthcare is essential to protecting the health and wellbeing of women during pregnancy, childbirth, and the period after delivery. Access to appropriate healthcare services helps mothers understand their health needs, identify potential complications early, and receive professional support when necessary.",
+      "Antenatal care allows pregnant women to receive health assessments, relevant tests, guidance on nutrition, and information about preparing for childbirth. Attending recommended appointments also gives healthcare professionals an opportunity to identify potential risks and provide timely care.",
+      "Postnatal care is equally important. After childbirth, mothers need support as their bodies recover and they adjust to caring for their newborns. Healthcare providers can offer guidance on breastfeeding, newborn care, maternal recovery, family planning, and emotional wellbeing.",
+      "Despite the importance of these services, some women face barriers such as transport costs, financial difficulties, limited health information, stigma, and the distance to health facilities. Young mothers may experience additional challenges when they lack family support or fear being judged.",
+      "Families, community leaders, healthcare workers, and community-based organizations can work together to address these barriers. Sharing accurate information, encouraging timely clinic visits, and helping women connect with appropriate services can contribute to safer motherhood.",
+      "It is also important for families to recognize warning signs that require urgent medical attention, including heavy bleeding, difficulty breathing, severe headaches, convulsions, or severe abdominal pain during pregnancy or after childbirth. These symptoms should not be ignored. Anyone experiencing these symptoms should seek urgent medical assessment."
+    ],
+  },
+  {
+    id: 5,
+    title: "Empowering Young Mothers Through Skills and Economic Opportunities",
+    excerpt: "Practical skills, mentorship, financial literacy and access to opportunities can help young mothers build confidence and work towards greater economic independence.",
+    category: "Economic Empowerment and Community Development",
+    date: "December 2026",
+    author: "MOCHO Communications",
+    image: IMAGES.womenGroup,
+    content: [
+      "Economic empowerment is an important step towards helping young mothers build stable and independent lives. For many young women, raising a child while facing financial difficulties can make it challenging to continue their education, access healthcare, or pursue employment opportunities.",
+      "Providing young mothers with practical skills, mentorship, and opportunities for income generation can help them overcome some of these challenges. Skills training in areas such as digital literacy, entrepreneurship, tailoring, financial management, and other vocational fields can open pathways to employment and self-employment.",
+      "However, empowerment goes beyond teaching skills. Young mothers also need access to supportive networks, market opportunities, information about available resources, and guidance on how to turn their skills into sustainable sources of income.",
+      "Financial literacy is another important component. Learning how to budget, save, manage expenses, and plan for the future can help young mothers make informed financial decisions for themselves and their children.",
+      "Community organizations, businesses, training institutions, and government agencies can contribute by providing mentorship, training opportunities, referrals, and partnerships that create pathways to economic independence.",
+      "At MotherChild Health Organization (MOCHO), supporting vulnerable girls and young women through empowerment initiatives aligns with the broader goal of helping them lead healthier, safer, and more dignified lives."
+    ],
   },
 ];
 
@@ -381,10 +431,10 @@ export const values = [
   { name: "Integrity", desc: "We uphold honesty, ethical practice and safeguarding in all we do." },
 ];
 
-//export const donationAmounts = [
- // { amount: 500, label: "KES 500", impact: "Covers menstrual hygiene supplies for one girl for three months" },
-  //{ amount: 1000, label: "KES 1,000", impact: "Supports one counselling session for a young mother" },
-  //{ amount: 2500, label: "KES 2,500", impact: "Sponsors one young mother's digital skills module" },
- // { amount: 5000, label: "KES 5,000", impact: "Provides a full month of psychosocial support for one mother" },
- // { amount: 10000, label: "KES 10,000", impact: "Funds community outreach reaching up to 30 adolescent girls" },
-//];
+// export const donationAmounts = [
+//   { amount: 500, label: "KES 500", impact: "Covers menstrual hygiene supplies for one girl for three months" },
+//   { amount: 1000, label: "KES 1,000", impact: "Supports one counselling session for a young mother" },
+//   { amount: 2500, label: "KES 2,500", impact: "Sponsors one young mother's digital skills module" },
+//   { amount: 5000, label: "KES 5,000", impact: "Provides a full month of psychosocial support for one mother" },
+//   { amount: 10000, label: "KES 10,000", impact: "Funds community outreach reaching up to 30 adolescent girls" },
+// ];
