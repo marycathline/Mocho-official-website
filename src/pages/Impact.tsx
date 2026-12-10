@@ -10,10 +10,10 @@ const outcomes = [
 ];
 
 const reports = [
-  { title: "MOCHO Annual Report 2023", year: "2023", category: "Annual Report", size: "2.4 MB" },
-  { title: "Digital Skills Program Report — Cohort 1", year: "2024", category: "Program Report", size: "1.1 MB" },
+  { title: "MOCHO Annual Report 2025", year: "2025", category: "Annual Report", size: "2.4 MB" },
+  { title: "Digital Skills Program Report — Cohort 1", year: "2026", category: "Program Report", size: "1.1 MB" },
   { title: "Community Outreach Impact Summary — Homa Bay 2023", year: "2023", category: "Program Report", size: "890 KB" },
-  { title: "MOCHO Organizational Profile", year: "2024", category: "Brochure", size: "3.2 MB" },
+  { title: "MOCHO Organizational Profile", year: "2026", category: "Brochure", size: "3.2 MB" },
 ];
 
 export default function Impact() {
